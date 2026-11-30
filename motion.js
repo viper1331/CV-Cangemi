@@ -10,7 +10,7 @@
   const body = document.body;
   const media = matchMedia("(prefers-reduced-motion: reduce)");
   const label = button.querySelector(".motion-label");
-  let paused = media.matches, raf = 0, previous = 0, elapsed = 0, w = 0, h = 0, dpr = 1, traces = [];
+  let paused = false, raf = 0, previous = 0, elapsed = 0, w = 0, h = 0, dpr = 1, traces = [];
   let pointer = { x: -1000, y: -1000 };
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
   const palette = ["104,221,235", "146,170,255", "96,207,177"];
@@ -110,7 +110,8 @@
   }
   function frame(now) {
     raf=0;
-    if(paused||document.hidden||media.matches)return;
+    if(media.matches){sync();return;}
+    if(paused||document.hidden)return;
     if(!previous)previous=now;
     const delta=now-previous;
     if(delta>=32){elapsed+=Math.min(delta,80)/1000;previous=now;draw(elapsed)}
@@ -123,7 +124,7 @@
     body.classList.toggle("motion-running",running);
     const stopped=paused||media.matches;
     button.setAttribute("aria-pressed",String(stopped));
-    button.setAttribute("aria-label",stopped?"Reprendre l’animation":"Mettre l’animation en pause");
+    button.setAttribute("aria-label",media.matches?"Animations désactivées par votre préférence système":stopped?"Reprendre l’animation":"Mettre l’animation en pause");
     button.disabled=media.matches;
     button.title=media.matches?"Animations désactivées par votre préférence système":"";
     label.textContent=media.matches?"Mouvement réduit":stopped?"Reprendre":"Pause";
@@ -131,10 +132,11 @@
     if(running)raf=requestAnimationFrame(frame);
   }
   button.addEventListener("click",()=>{if(media.matches)return;paused=!paused;sync()});
-  const preferenceChanged=()=>{paused=media.matches;sync()};
+  const preferenceChanged=()=>sync();
   if(media.addEventListener)media.addEventListener("change",preferenceChanged);
   else media.addListener(preferenceChanged);
   document.addEventListener("visibilitychange",sync);
+  window.addEventListener("focus",sync);
   window.addEventListener("resize",resize,{passive:true});
   window.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&!paused&&!media.matches)pointer={x:e.clientX,y:e.clientY}},{passive:true});
   document.addEventListener("pointerleave",()=>{pointer={x:-1000,y:-1000}},{passive:true});
