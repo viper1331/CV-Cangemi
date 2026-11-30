@@ -1,0 +1,47 @@
+/* Architecture vivante — décor original du portfolio, indépendant du CV. */
+.portfolio-motion{isolation:isolate;background:radial-gradient(ellipse at 82% 4%,#1a2e47 0,transparent 36%),radial-gradient(ellipse at 12% 18%,#132e38 0,transparent 25%),#0a101a}
+.circuit-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background-image:radial-gradient(circle,#6aafc31b .8px,transparent 1px);background-size:28px 28px}
+.circuit-scene canvas{width:100%;height:100%;display:block}
+.portfolio-motion main{position:relative}
+.portfolio-motion .portfolio-hero{position:relative;min-height:440px}
+.portfolio-motion .hero-copy{position:relative;z-index:1}
+.portfolio-motion .hero h1{filter:drop-shadow(0 3px 20px #080f1c99)}
+.portfolio-motion .hero .intro{color:#c3d1e0;text-shadow:0 1px 5px #0a101a}
+.portfolio-motion .panel,.portfolio-motion .project{background:linear-gradient(145deg,#142132f2,#0e1724f5)}
+.live-workspace{position:relative;border-color:#44627a;box-shadow:0 20px 70px #0007,0 0 42px #70e1ec11;background:linear-gradient(145deg,#152638,#0b1725)}
+.live-workspace .workspace-bar{border-color:#385063}
+.runtime-tag{font-size:10px;color:var(--accent);border:1px solid #47707f;padding:4px 7px;border-radius:4px}
+.live-workspace .workspace-body{background-image:linear-gradient(#2c45551c 1px,transparent 1px),linear-gradient(90deg,#2c45551c 1px,transparent 1px);background-size:18px 18px}
+.live-workspace .folder{background:#0d1724dd}
+.live-workspace .workspace-flow{position:relative}
+.live-workspace .flow-node{position:relative;overflow:hidden;min-height:36px;border-color:#36556a;box-shadow:inset 0 0 8px #0003}
+.live-workspace .accent-node{background:#15323a;border-color:#56808c}
+.live-workspace .flow-node::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid var(--accent);background:linear-gradient(110deg,transparent 5%,#70e1ec15 50%,transparent 85%);box-shadow:inset 0 0 12px #70e1ec14;opacity:0;pointer-events:none}
+.live-workspace .connector{position:relative;overflow:hidden;background:#36596a}
+.live-workspace .connector::after{content:"";position:absolute;left:0;top:0;width:1px;height:7px;background:#a5faff;box-shadow:0 0 6px var(--accent);transform:translateY(-8px);opacity:0}
+.runtime-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 10px}
+.runtime-progress i{height:3px;border-radius:3px;background:#2c4155}
+.motion-running .live-workspace .flow-node::after{animation:node-activity 8s linear infinite;animation-delay:var(--phase)}
+.motion-running .live-workspace .connector::after{animation:connector-activity 8s linear infinite;animation-delay:var(--phase)}
+.motion-running .runtime-progress i{animation:progress-activity 8s linear infinite;animation-delay:var(--phase)}
+.live-workspace .flow-node:nth-of-type(2),.runtime-progress i:nth-child(1){--phase:0s}
+.live-workspace .connector:nth-of-type(3){--phase:1.55s}
+.live-workspace .flow-node:nth-of-type(4),.runtime-progress i:nth-child(2){--phase:2s}
+.live-workspace .connector:nth-of-type(5){--phase:3.55s}
+.live-workspace .flow-node:nth-of-type(6),.runtime-progress i:nth-child(3){--phase:4s}
+.live-workspace .connector:nth-of-type(7){--phase:5.55s}
+.live-workspace .flow-node:nth-of-type(8),.runtime-progress i:nth-child(4){--phase:6s}
+@keyframes node-activity{0%,24%,100%{opacity:0}4%,18%{opacity:1}}
+@keyframes connector-activity{0%,100%{transform:translateY(-8px);opacity:0}1%{opacity:1}6%{transform:translateY(14px);opacity:1}7%,99%{opacity:0;transform:translateY(14px)}}
+@keyframes progress-activity{0%,26%,100%{background:#2c4155;box-shadow:none}4%,21%{background:#70e1ec;box-shadow:0 0 8px #70e1ec66}}
+.motion-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;border-top:1px solid var(--line);background:#0b1522}
+.motion-caption{font:10px/1.5 var(--mono);color:#9eafc6}
+.motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:5px 9px;border:1px solid #3c526a;border-radius:6px;color:#c5d5e5;background:#162434;font:11px/1.5 var(--mono);white-space:nowrap}
+.motion-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.motion-icon{display:inline-block;width:10px;height:10px;border-inline:3px solid currentColor}
+.motion-toggle[aria-pressed=true] .motion-icon{width:0;height:0;border:5px solid transparent;border-left:8px solid currentColor;border-right:0}
+.portfolio-motion:not(.motion-running) .runtime-progress i:first-child{background:#548590}
+@media(max-width:850px){.portfolio-motion .portfolio-hero{min-height:0}}
+@media(max-width:590px){.motion-caption{font-size:9px}.motion-controls{padding:9px 10px}.circuit-scene{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.portfolio-motion .live-workspace *,.portfolio-motion .live-workspace *::after{animation:none!important}}
+@media print{.circuit-scene,.motion-controls{display:none!important}.portfolio-motion{background:#fff!important}.portfolio-motion .panel,.portfolio-motion .project{background:#fff!important}.portfolio-motion .hero .intro{color:#444;text-shadow:none}.portfolio-motion .hero h1{filter:none}}
